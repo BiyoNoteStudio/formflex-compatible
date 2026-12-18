@@ -1,0 +1,47 @@
+{
+  "name": "@biyonote/formflex",
+  "version": "1.2.0",
+  "description": "FormFlex Compatible v1 SDK for Shopify apps",
+  "type": "module",
+  "license": "MIT",
+  "repository": {"type":"git","url":"git+https://github.com/BiyoNoteStudio/formflex-compatible.git"},
+  "scripts": {"test":"node --test sdk.test.mjs"},
+  "main": "./formflex.mjs",
+  "exports": {
+    ".": {
+      "types": "./formflex.d.mts",
+      "import": "./formflex.mjs"
+    },
+    "./react": {
+      "types": "./react.d.mts",
+      "import": "./react.mjs"
+    }
+  },
+  "files": [
+    "formflex.mjs",
+    "react.mjs",
+    "form.liquid",
+    "form.php",
+    "booking.json",
+    "booking.mjs",
+    "check.mjs",
+    "README.txt",
+    "LICENSE.txt",
+    "formflex.d.mts",
+    "react.d.mts",
+    "quickstart.mjs",
+    "shopify-route.mjs",
+    "sdk.test.mjs",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "homepage": "https://formflex.biyonote.win/compatible/index.html",
+  "types": "./formflex.d.mts"
+}

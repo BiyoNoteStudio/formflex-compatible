@@ -1,0 +1,23 @@
+{% comment %}Server-rendered Liquid. Pass fields from connect() and a dictionary of errors inside your app's form.{% endcomment %}
+{% for f in fields %}
+  {% if f.visible %}
+    {% capture title %}{{ f.label | escape }}{% if f.required %} *{% endif %}{% endcapture %}
+    {% if f.type == 'radio' or f.type == 'checkbox-group' %}
+      <fieldset><legend>{{ title }}</legend>
+      {% for o in f.options %}
+        <label><input type="{% if f.type == 'radio' %}radio{% else %}checkbox{% endif %}" name="{{ f.id | escape }}" value="{{ o.value | escape }}"{% if f.type == 'radio' and f.required %} required{% endif %}>{{ o.label | escape }}</label>
+      {% endfor %}
+      </fieldset>
+    {% else %}
+      {% capture attrs %}name="{{ f.id | escape }}"{% if f.required %} required{% endif %}{% endcapture %}
+      <label>{{ title }}
+      {% case f.type %}
+        {% when 'select-multiple' %}<select multiple {{ attrs }}>{% for o in f.options %}<option value="{{ o.value | escape }}">{{ o.label | escape }}</option>{% endfor %}</select>
+        {% when 'select' %}<select {{ attrs }}><option value="">—</option>{% for o in f.options %}<option value="{{ o.value | escape }}">{{ o.label | escape }}</option>{% endfor %}</select>
+        {% when 'textarea' %}<textarea {{ attrs }}></textarea>
+        {% else %}<input type="{{ f.type | escape }}" {{ attrs }}>
+      {% endcase %}</label>
+    {% endif %}
+    {% if errors[f.id] %}<span role="alert">{{ errors[f.id] | escape }}</span>{% endif %}
+  {% endif %}
+{% endfor %}

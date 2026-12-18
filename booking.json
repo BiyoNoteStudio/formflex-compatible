@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "demo-booking__appointment",
+  "app": "Demo Booking",
+  "titles": {
+    "en": "Appointment",
+    "ja": "来店予約",
+    "ko": "방문 예약",
+    "zh-Hans": "到店预约",
+    "zh-Hant": "到店預約"
+  },
+  "locales": [
+    "en",
+    "ja",
+    "ko",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "fields": [
+    {
+      "id": "visitor",
+      "type": "text",
+      "required": false,
+      "locked": false,
+      "labels": {
+        "en": "Name",
+        "ja": "お名前",
+        "ko": "이름",
+        "zh-Hans": "姓名",
+        "zh-Hant": "姓名"
+      }
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "required": true,
+      "locked": true,
+      "labels": {
+        "en": "Email",
+        "ja": "メールアドレス",
+        "ko": "이메일",
+        "zh-Hans": "电子邮箱",
+        "zh-Hant": "電子郵件"
+      }
+    },
+    {
+      "id": "day",
+      "type": "date",
+      "required": true,
+      "locked": false,
+      "labels": {
+        "en": "Visit date",
+        "ja": "来店日",
+        "ko": "방문일",
+        "zh-Hans": "到店日期",
+        "zh-Hant": "到店日期"
+      }
+    },
+    {
+      "id": "notes",
+      "type": "textarea",
+      "required": false,
+      "locked": false,
+      "labels": {
+        "en": "Requests",
+        "ja": "ご要望",
+        "ko": "요청 사항",
+        "zh-Hans": "其他要求",
+        "zh-Hant": "其他要求"
+      }
+    }
+  ]
+}
