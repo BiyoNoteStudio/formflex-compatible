@@ -42,6 +42,6 @@
       "optional": true
     }
   },
-  "homepage": "https://formflex.biyonote.win/compatible/index.html",
+  "homepage": "https://formflex.dev/compatible/",
   "types": "./formflex.d.mts"
 }
